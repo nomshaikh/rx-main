@@ -1,0 +1,111 @@
+Pilot Pay & Compliance Portal — ASCII Journey (Enhanced)
+1. Landing / Capability Hub
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ PILOT PAY & COMPLIANCE — Business Portal                                      │
+│ [ Search … ] [ Glossary ] [More tooling tomorrow ] | ENTITIES | Trace Matrix | Lifecycle │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ CAPABILITIES                                                                  │
+│ ┌──────────────────────────────────────────────┐   ┌────────────────────────┐ │
+│ │ Run Pilot Payroll                            │   │ Audit & Dispute Mgmt   │ │
+│ │  • Advance Payroll                           │   │  • Pay Statement View  │ │
+│ │  • Bid Period Close                          │   │  • Dispute Workflow    │ │
+│ │  • New Hire & Longevity                      │   │                        │ │
+│ └──────────────────────────────────────────────┘   └────────────────────────┘ │
+│                                                                               │
+│ QUICK LINKS                                                                   │
+│ - Top entities: [Guarantee] [Rotation] [Vacation Bank] [Status Codes]         │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+2. Sub-Capability: Advance Pilot Payroll (Expanded with 5 Flows)
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Run Pilot Payroll  >  Advance Pilot Payroll                                   │
+│ [ Search … ] [ Glossary ] [More tooling tomorrow ] | ENTITIES | Trace Matrix | Lifecycle │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ PROCESS FLOWS                                                                 │
+│  1) Calculate Monthly Pilot Time Data & Payroll   [Open]   (Screen)           │
+│  2) Calculate Yearly Pilot Records (Batch)                                    │
+│  3) Manage New Hire & Longevity Adjustments (Event)                           │
+│  4) Apply Reserve Guarantee / ULC Adjustments (Screen)                        │
+│  5) Vacation & Sick Leave Adjustments (Batch)                                 │
+│                                                                               │
+│ OVERVIEW (Plain English)                                                      │
+│  Prepares monthly guarantee and credit calculations for all pilots,           │
+│  including reserve/ULC/new-hire rules, rotations, leave adjustments,          │
+│  and final pay validations.                                                   │
+│                                                                               │
+│ KEY ENTITIES (clickable):                                                     │
+│   [Pilot] [Bid Period] [Guarantee] [Rotation] [Vacation Bank] [Status Codes]  │
+│   [Longevity] [ULC Group]                                                     │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+3. Process Flow: Calculate Monthly Pilot Time Data & Payroll (with more stories)
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Process Flow: Calculate Monthly Pilot Time Data & Payroll                     │
+│ [ Search … ] [ Glossary ] [More tooling tomorrow ] | ENTITIES | Trace Matrix | Lifecycle │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ [Feature View] [Visual View]                                                  │
+│                                                                               │
+│ Feature 1                                                                     │
+│   ├─ Story 1: Initialize & Calculate Pro-Rata Reserve Guarantee               │
+│   ├─ Story 2: Daily Schedule Decrements                                       │
+│                                                                               │
+│ Feature 2                                                                     │
+│   ├─ Story 3: Vacation / Sick Adjustments                                     │
+│   ├─ Story 4: Status Code Overrides                                           │
+│                                                                               │
+│ Feature 3                                                                     │
+│   ├─ Story 5: Apply Longevity & New-Hire Rules                                │
+│   ├─ Story 6: Adjust Line Guarantees by Rotation Type                         │
+│                                                                               │
+│ Feature 4                                                                     │
+│   ├─ Story 7: Exception Handling (Negative Pro-Rata Prevention)               │
+│   ├─ Story 8: Finalize Guarantee & Initialize Pay Statements                  │
+│                                                                               │
+│ KEY ENTITIES (clickable): [Pilot] [Bid Period] [Guarantee] [Rotation]         │
+│                                [Vacation Bank] [Status Codes] [Longevity]     │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+4. Story Detail (Business-First, Example: Story 2)
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Story 2: Daily Schedule Decrements                                            │
+│ [ Search … ] [ Glossary ] [More tooling tomorrow ] | ENTITIES | Trace Matrix | Lifecycle │
+├───────────────────────────────────────────────────────────────────────────────┤
+│ BUSINESS PURPOSE                                                               │
+│   Reduce reserve guarantee as pilots fly eligible duty days.                   │
+│                                                                               │
+│ INPUTS  [Pilot] [Bid Period] [Daily Schedule] [Guarantee]                     │
+│ OUTPUTS [Updated Guarantee Balance] [Decrement Log]                           │
+│                                                                               │
+│ PLAIN-LANGUAGE RULES                                                           │
+│  • For each reserve duty day, decrement guarantee by 1/N of monthly value.    │
+│  • Lineholders do not decrement guarantee; rules differ by rotation type.     │
+│  • Adjust for special status codes (VAC, SICK, MIL).                          │
+│                                                                               │
+│ BOUNDARIES & GUARDRAILS                                                        │
+│  • Cannot decrement below minimum monthly floor.                              │
+│  • Must log decrements with reason codes.                                     │
+│                                                                               │
+│ LINKS                                                                          │
+│  Entities → [Guarantee] [Rotation] [Status Codes]                             │
+│  Downstream → feeds Story 3 (Vacation / Sick Adjustments).                    │
+│                                                                               │
+│ ACTIONS:  [Run Simulation]  [View Exception Cases]  [Return to Flow]          │
+└───────────────────────────────────────────────────────────────────────────────┘
+
+5. Traceability Matrix (Expanded with More Stories)
+┌───────────────────────────────────────────────────────────────────────────────┐
+│ Traceability — Stories × Entities                                              │
+│ [ Search … ] [ Glossary ] [More tooling tomorrow ] | ENTITIES | Trace Matrix | Lifecycle │
+├───────────────────────────────────────────────────────────────────────────────┤
+│            | Pilot | Bid Period | Guarantee | Rotation | Status | Vacation | Longevity │
+│────────────┼───────┼────────────┼───────────┼──────────┼────────┼──────────┼──────────┤
+│ Story 1    |  ✔    |     ✔      |    ✔      |          |        |          |          │
+│ Story 2    |  ✔    |     ✔      |    ✔      |    ✔     |   ✔    |          |          │
+│ Story 3    |  ✔    |            |    ✔      |          |   ✔    |    ✔     |          │
+│ Story 4    |  ✔    |     ✔      |    (↔)    |    ✔     |        |          |          │
+│ Story 5    |  ✔    |     ✔      |    ✔      |          |        |          |    ✔     │
+│ Story 6    |  ✔    |     ✔      |    ✔      |    ✔     |        |          |          │
+│ Story 7    |  ✔    |     ✔      |    ✔      |          |   ✔    |          |          │
+│ Story 8    |  ✔    |     ✔      |    ✔      |          |        |          |          │
+└───────────────────────────────────────────────────────────────────────────────┘
+ (↔) = Guarantee balanced against trip credits during finalization.
